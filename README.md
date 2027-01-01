@@ -4,9 +4,27 @@
 
 ## Как запустить
 
-1. Дважды нажмите `start.bat`.
-2. Дождитесь HTTPS-ссылки вида `https://....trycloudflare.com`.
-3. Откройте её в Chrome или Edge, создайте комнату и отправьте ссылку друзьям.
+Нужны [Node.js](https://nodejs.org) и [cloudflared](https://developers.cloudflare.com/cloudflare-one/connections/connect-networks/downloads/).
+
+1. Откройте папку проекта и дважды нажмите `start.bat`.
+
+![Папка проекта: запустите start.bat](docs/screenshots/folder.png)
+
+2. Появится окно сервера. Оно должно оставаться открытым.
+
+![Окно сервера после запуска start.bat](docs/screenshots/server.png)
+
+3. Во втором окне дождитесь HTTPS-ссылки вида `https://....trycloudflare.com` и скопируйте её. На скриншоте ссылка показана как пример.
+
+![Окно туннеля с HTTPS-ссылкой](docs/screenshots/tunnel.png)
+
+4. Откройте эту ссылку в Chrome или Edge, введите имя и нажмите «Создать комнату».
+
+![Стартовый экран: имя и кнопка создания комнаты](docs/screenshots/lobby.png)
+
+5. В комнате нажмите «Скопировать ссылку» и отправьте её друзьям.
+
+![Комната с кодом и кнопкой копирования ссылки](docs/screenshots/room.png)
 
 Локально без туннеля:
 
