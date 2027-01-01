@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Совместный просмотр</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="app">
+      <section id="lobby" class="lobby">
+        <div class="lobby-card">
+          <p class="eyebrow">Смотрим вместе</p>
+          <h1>Совместный просмотр</h1>
+          <p class="lead">
+            Создайте комнату, отправьте ссылку друзьям и покажите экран. Чат работает прямо во время просмотра.
+          </p>
+
+          <label class="field">
+            <span>Ваше имя</span>
+            <input id="nameInput" maxlength="24" placeholder="Как вас называть" autocomplete="nickname" />
+          </label>
+
+          <div class="lobby-actions">
+            <button id="createBtn" class="btn primary" type="button">Создать комнату</button>
+          </div>
+
+          <div class="join-row">
+            <label class="field grow">
+              <span>Код комнаты</span>
+              <input id="roomInput" maxlength="8" placeholder="ABC123" autocomplete="off" />
+            </label>
+            <button id="joinBtn" class="btn" type="button">Войти</button>
+          </div>
+
+          <p id="lobbyError" class="error hidden"></p>
+          <p class="hint">
+            Для звука в Chrome или Edge шарьте вкладку браузера и включите «Поделиться звуком вкладки».
+          </p>
+        </div>
+      </section>
+
+      <section id="room" class="room hidden">
+        <header class="topbar">
+          <div class="brand">
+            <strong>Совместный просмотр</strong>
+            <span id="roomCode" class="room-code"></span>
+          </div>
+          <div class="topbar-actions">
+            <span id="statusBadge" class="status">Подключение...</span>
+            <button id="copyBtn" class="btn small" type="button">Скопировать ссылку</button>
+            <button id="shareBtn" class="btn small primary" type="button">Показать экран</button>
+            <button id="leaveBtn" class="btn small ghost" type="button">Выйти</button>
+          </div>
+        </header>
+
+        <main class="stage">
+          <div class="player-wrap">
+            <video id="remoteVideo" autoplay playsinline></video>
+            <div id="playerEmpty" class="player-empty">
+              <p>Пока никто не показывает экран</p>
+              <span>Нажмите «Показать экран» или дождитесь друга</span>
+            </div>
+            <div id="playerHud" class="player-hud hidden">
+              <span id="sharerLabel"></span>
+              <button id="fullscreenBtn" class="btn small" type="button">На весь экран</button>
+            </div>
+            <button id="unmuteBtn" class="unmute hidden" type="button">Включить звук</button>
+          </div>
+
+          <aside class="sidebar">
+            <div class="people">
+              <h2>В комнате</h2>
+              <ul id="peerList"></ul>
+            </div>
+            <div class="chat">
+              <h2>Чат</h2>
+              <div id="chatLog" class="chat-log"></div>
+              <form id="chatForm" class="chat-form">
+                <input id="chatInput" maxlength="500" placeholder="Написать сообщение..." autocomplete="off" />
+                <button class="btn primary" type="submit">Отправить</button>
+              </form>
+            </div>
+          </aside>
+        </main>
+      </section>
+    </div>
+    <script src="/app.js"></script>
+  </body>
+</html>
